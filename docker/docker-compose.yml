@@ -1,0 +1,32 @@
+version: '3'
+services:
+    app:
+      image: smart-tensioner:latest
+      container_name: smart-tensioner-container
+      volumes:
+        - ../../candidate_assignment:/smart_tensioner
+      working_dir: /smart_tensioner
+      depends_on:
+        - events-db
+      environment:
+      - DBNAME=events
+      - DBUSER=events
+      - DBPASSWORD=events
+      - DBHOST=events-db
+      - DBPORT=5432
+      - DISPLAY=host.docker.internal:0
+
+    events-db:
+      image: postgres:latest
+      container_name: events-db
+      environment:
+        - POSTGRES_DB=events
+        - POSTGRES_USER=events
+        - POSTGRES_PASSWORD=events
+      ports:
+        - 5432:5432
+      volumes:
+        - database:/var/lib/postgresql/data
+
+volumes:
+  database:
